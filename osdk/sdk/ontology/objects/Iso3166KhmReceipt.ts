@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryChange } from './RegulatoryChange.js';
-import type { ProcurementRegistration } from './ProcurementRegistration.js';
+import type { Iso3166KhmSchemeEntry } from './Iso3166KhmSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,52 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LocalContentRule {
+export namespace Iso3166KhmReceipt {
   export type PropertyKeys =
-    | 'applicableSector'
-    | 'changeId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'minimumLocalContentPercent'
-    | 'ruleId'
-    | 'ruleName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableRegistrations: ProcurementRegistration.ObjectSet;
-    readonly regulatoryChange: $SingleLinkAccessor<RegulatoryChange>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166KhmSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableSector'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicableSector: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChangeId'
-     */
-    readonly changeId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +70,39 @@ export namespace LocalContentRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinimumLocalContentPercent'
+     *   display name: 'ReceiptId'
      */
-    readonly minimumLocalContentPercent: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleName'
+     *   display name: 'RootCid'
      */
-    readonly ruleName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace LocalContentRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LocalContentRule, LocalContentRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166KhmReceipt, Iso3166KhmReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentRule.Props = keyof LocalContentRule.Props,
-  > = $Osdk.Instance<LocalContentRule, OPTIONS, K>;
+    K extends keyof Iso3166KhmReceipt.Props = keyof Iso3166KhmReceipt.Props,
+  > = $Osdk.Instance<Iso3166KhmReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentRule.Props = keyof LocalContentRule.Props,
+    K extends keyof Iso3166KhmReceipt.Props = keyof Iso3166KhmReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LocalContentRule extends $ObjectTypeDefinition {
+export interface Iso3166KhmReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LocalContentRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Iso3166KhmReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LocalContentRule.ObjectSet;
-    props: LocalContentRule.Props;
-    linksType: LocalContentRule.Links;
-    strictProps: LocalContentRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'LocalContentRule';
-    description: 'A local-content regulation or rule applicable to government contracts in Cambodia.';
-    displayName: 'Local Content Rule';
+    objectSet: Iso3166KhmReceipt.ObjectSet;
+    props: Iso3166KhmReceipt.Props;
+    linksType: Iso3166KhmReceipt.Links;
+    strictProps: Iso3166KhmReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166KhmReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-KHM.';
+    displayName: 'ISO3166-KHM Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,43 +160,30 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRegistrations: $ObjectMetadata.Link<ProcurementRegistration, true>;
-      regulatoryChange: $ObjectMetadata.Link<RegulatoryChange, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166KhmSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableSector'
+       *   display name: 'CanonicalTargetId'
        */
-      applicableSector: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChangeId'
-       */
-      changeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +205,39 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'OntologyVerificationState'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinimumLocalContentPercent'
+       *   display name: 'ReceiptId'
        */
-      minimumLocalContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleName'
+       *   display name: 'RootCid'
        */
-      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LocalContentRule';
+    rid: 'ri.Iso3166KhmReceipt';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LocalContentRule = {
+export const Iso3166KhmReceipt = {
   type: 'object',
-  apiName: 'LocalContentRule',
+  apiName: 'Iso3166KhmReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LocalContentRule',
+    rid: 'ri.Iso3166KhmReceipt',
   },
-} satisfies LocalContentRule & { internalDoNotUseMetadata: { rid: string } } as LocalContentRule;
+} satisfies Iso3166KhmReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166KhmReceipt;
